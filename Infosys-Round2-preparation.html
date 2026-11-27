@@ -1,0 +1,283 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Infosys Round 2 Prep Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow reading column; evidence first (chart, reported questions), then topic ladders you tick off, then CS and a 14-day plan. */
+:root{
+  --bg:#f2f5f8; --surface:#ffffff; --fg:#14202b; --muted:#566676; --line:#d7dfe7;
+  --accent:#0b6aa2; --accent-soft:#dcecf6; --easy:#2f7d4f; --med:#a8650a; --hard:#b23a48;
+  --f-display:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f171e; --surface:#16212b; --fg:#e6edf3; --muted:#93a4b3; --line:#27384a;
+  --accent:#5fb3e6; --accent-soft:#17364b; --easy:#6cc18c; --med:#e0a24a; --hard:#ef8a95; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171e; --surface:#16212b; --fg:#e6edf3; --muted:#93a4b3; --line:#27384a;
+  --accent:#5fb3e6; --accent-soft:#17364b; --easy:#6cc18c; --med:#e0a24a; --hard:#ef8a95; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);
+  padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(28px,6vw,40px);letter-spacing:-.01em}
+h2{font-size:22px;margin-bottom:6px}
+h3{font-size:17px}
+p{margin:0}
+.lede{color:var(--muted);max-width:62ch}
+.mono{font-family:var(--f-mono);font-size:12.5px}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+header{display:flex;flex-direction:column;gap:12px}
+.progress{display:flex;align-items:center;gap:12px;margin-top:6px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+section{display:flex;flex-direction:column;gap:14px;min-width:0}
+.note{background:var(--accent-soft);padding:12px 14px;border-radius:6px;font-size:14px}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.stage b{font-family:var(--f-display)}
+.stage span{color:var(--muted);font-size:14px}
+.freq{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px}
+.frow{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:10px;font-size:14px}
+.frow .track{height:14px;background:var(--bg);border-radius:3px}
+.frow .track i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.frow .v{font:500 13px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font:500 11px var(--f-mono);padding:2px 7px;border-radius:3px;border:1px solid var(--line);margin-right:4px;white-space:nowrap}
+.tag.sp{color:var(--accent);border-color:var(--accent)}
+.tag.dse{color:var(--easy);border-color:var(--easy)}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}
+.topic{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.topic header{gap:4px}
+.pairs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.chip{background:var(--accent-soft);color:var(--fg);padding:1px 8px;border-radius:10px;font-size:12.5px}
+.why{font-size:13.5px;color:var(--muted)}
+.tier{font:500 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+ul.p{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+ul.p label{display:flex;gap:10px;align-items:flex-start;padding:5px 4px;border-radius:4px;cursor:pointer;font-size:14px}
+ul.p label:hover{background:var(--bg)}
+ul.p input{margin-top:3px;accent-color:var(--accent);flex:none;width:16px;height:16px}
+ul.p input:checked+span{color:var(--muted);text-decoration:line-through}
+.d{font:500 11px var(--f-mono);margin-left:auto;padding-left:8px;flex:none}
+.d.E{color:var(--easy)}.d.M{color:var(--med)}.d.H{color:var(--hard)}
+.cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;font-size:14px}
+.day b{font:500 12px var(--f-mono);color:var(--accent)}
+.src{font-size:13.5px;display:flex;flex-direction:column;gap:4px;padding-left:18px;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:520px){.frow{grid-template-columns:96px 1fr 40px}}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">Infosys · SP and DSE · technical round</div>
+  <h1>Round 2 prep board</h1>
+  <p class="lede">What candidates reported being asked in the second round, which patterns repeat, and a ladder of similar problems for each pattern so you practise the topic, not just the one question. Tick problems as you finish them; your ticks stay in this browser.</p>
+  <div class="progress"><div class="bar"><i id="barfill"></i></div><span class="mono" id="count">0 / 0 solved</span></div>
+</header>
+
+<section>
+  <h2>How round 2 usually runs</h2>
+  <p class="lede">"Round 2" means different things in different reports. It is either an offline coding round at the centre or the technical interview. Prepare for both.</p>
+  <div class="stages">
+    <div class="stage"><b>Round 1 · online test</b><span>3 coding questions in 3 hours, easy / medium / hard. Some 2025–26 reports add a 4th "complex" question.</span></div>
+    <div class="stage"><b>Round 2a · offline coding</b><span>Reported as 4 questions covering DP, graphs, trees and arrays, difficulty rising each time.</span></div>
+    <div class="stage"><b>Round 2b · technical interview</b><span>1–2 DSA questions (medium to hard), then project, SQL, OOP, OS, DBMS. Often 45–70 minutes. Some panels ask you to write code on paper and re-explain your Round 1 solutions.</span></div>
+  </div>
+  <div class="note">SP reports skew harder: 2 medium-to-hard DSA problems with an O(n) requirement. DSE reports lean on arrays, strings, basic graph traversal, SQL and fundamentals. You wrote "DSP"; the sources use "DSE" (Digital Specialist Engineer), so that is what this board assumes.</div>
+</section>
+
+<section>
+  <h2>Which patterns repeat</h2>
+  <p class="lede">Share of 209 collected Infosys questions that touch each pattern, from one third-party analysis (a question can carry several patterns). Treat it as a guide, not a count from Infosys.</p>
+  <div class="freq" id="freq" role="img" aria-label="Bar chart of pattern frequency: Array 53 percent, Two Pointers 28, String 18, Math 18, Dynamic Programming 18, Sorting 15, Hash Table 13, Matrix 8, Stack 8, Divide and Conquer 8."></div>
+</section>
+
+<section>
+  <h2>Questions candidates reported</h2>
+  <p class="lede">Reports are anonymous and unverified. Use them to see the shape of what gets asked.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Question</th><th>Pattern</th><th>Role</th><th>Where reported</th></tr></thead>
+    <tbody id="qrows"></tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Practice ladders by pattern</h2>
+  <p class="lede">Each card follows the method you described: take a pattern that appeared, then practise the neighbouring topics it combines with. Work top to bottom: warm-up, core, stretch. LC numbers are LeetCode problem numbers.</p>
+  <div class="topics" id="topics"></div>
+</section>
+
+<section>
+  <h2>Fundamentals they ask after the coding</h2>
+  <div class="cs" id="cs"></div>
+</section>
+
+<section>
+  <h2>14-day plan</h2>
+  <div class="plan" id="plan"></div>
+</section>
+
+<section>
+  <h2>Round-2 habits from the reports</h2>
+  <ul class="src" style="padding-left:18px">
+    <li>Be ready to rewrite your Round 1 solutions on paper and explain the approach. One panel asked for exactly that.</li>
+    <li>State time and space complexity for every answer. Interviewers dry-ran code and pushed on space complexity.</li>
+    <li>For SP, practise asking "can I do this in O(n)?" before you code. Two reported L2 questions required it.</li>
+    <li>Know every project and keyword on your resume. Questions on ML (CNN, RNN), JVM, FastAPI and AI protocols were drawn from candidates' own resumes.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul class="src">
+    <li><a href="https://takeuforward.org/community/interview-experiences/infosys-specialist-programmer-sp-interview-experience">takeUforward: Infosys SP interview experience</a></li>
+    <li><a href="https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-specialist-programmer-sp-digital-specialist-engineer-dse-2026/">GeeksforGeeks: Infosys SP and DSE 2026</a></li>
+    <li><a href="https://leetcode.com/discuss/post/7233197/">LeetCode Discuss: Infosys SP interview experience</a></li>
+    <li><a href="https://www.dsaprep.dev/blog/infosys-coding-interview-questions/">DSAPrep: Infosys coding interview questions (2026 guide)</a></li>
+    <li><a href="https://www.mygreatlearning.com/blog/infosys-sp-dse-coding-questions-with-answers-2026/">Great Learning: Infosys SP and DSE coding questions</a></li>
+    <li><a href="https://www.mygreatlearning.com/blog/infosys-sp-dse-interview-guide-2026/">Great Learning: How to crack Infosys SP and DSE 2026</a></li>
+    <li><a href="https://prepinsta.com/infosys-sp-and-dse/specialist-programmer/coding-questions/">PrepInsta: Specialist Programmer coding questions</a></li>
+    <li><a href="https://www.naukri.com/code360/interview-experiences/infosys-private-limited/infosys-interview-experience-by-arun-sharma-off-campus-mar-2022">Naukri Code360: Infosys SP experience (2022)</a></li>
+    <li><a href="https://www.glassdoor.sg/Interview/Infosys-Interview-E7927-RVW96421341.htm">Glassdoor: Infosys Specialist Programmer reviews</a></li>
+    <li><a href="https://www.glassdoor.sg/Interview/Infosys-Interview-E7927-RVW104882288.htm">Glassdoor: Infosys DSE reviews</a></li>
+  </ul>
+</section>
+</main>
+
+<script>
+const FREQ=[["Array",53],["Two Pointers",28],["String",18],["Math",18],["Dynamic Programming",18],["Sorting",15],["Hash Table",13],["Matrix",8],["Stack",8],["Divide & Conquer",8]];
+document.getElementById("freq").innerHTML=FREQ.map(([n,v])=>`<div class="frow"><span>${n}</span><span class="track"><i style="width:${v/60*100}%"></i></span><span class="v">${v}%</span></div>`).join("");
+
+const Q=[
+["Count subarrays whose product is ≥ K, in O(n)","Sliding window","SP","takeUforward, L2 interview"],
+["Minimum Window Substring (hard), in O(n)","Sliding window, hashing","SP","takeUforward, L2 interview"],
+["Gas Station","Greedy","SP","Glassdoor, HackWithInfy final interview"],
+["One binary search question, then SQL and Java OOP","Binary search","SP","Glassdoor, Hyderabad"],
+["Linked-list problems plus project discussion","Linked list","SP","Glassdoor, Bombay"],
+["3–4 DSA questions on strings, linked lists, trees, graphs (paper-based)","Mixed","SP","Glassdoor, Hyderabad campus"],
+["Rewrite the Round 1 coding problems on paper and explain","Whatever you solved","SP","LeetCode Discuss"],
+["Graph BFS/DFS and a 2-D DP problem, plus SQL joins","Graph, DP","DSE","Glassdoor"],
+["Longest substring without repeating characters; DFS/BFS; shortest path","Sliding window, graph","DSE","Glassdoor"],
+["Pair sum in a sorted rotated array","Two pointers, binary search","SP / DSE","GeeksforGeeks 2026"],
+["Longest Common Subsequence or a knapsack variant","DP","SP / DSE","GeeksforGeeks 2026, Great Learning"],
+["Shortest path with constraints (Dijkstra or BFS)","Graph","SP / DSE","GeeksforGeeks 2026"],
+["Kadane's max subarray; next greater element","Array, stack","SP / DSE","Great Learning"],
+["Swap two numbers with and without a temp; palindrome string","Basics","DSE","GeeksforGeeks 2021"],
+["Minimum characters to add to make a palindrome","String","SP","Naukri Code360, 2022 online test"],
+["Split array into K segments at minimum cost; pack K boxes to maximise distinct gift types","DP optimisation","SP (hard)","PrepInsta"],
+["Array and sorting problems plus SELECT, JOIN, GROUP BY","Array, sorting, SQL","DSE","Glassdoor"]
+];
+document.getElementById("qrows").innerHTML=Q.map(r=>{
+  const roles=r[2].split(" / ").map(x=>`<span class="tag ${x.startsWith("SP")?"sp":"dse"}">${x}</span>`).join("");
+  return `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${roles}</td><td>${r[3]}</td></tr>`}).join("");
+
+const T=[
+{n:"Two pointers",pairs:["Arrays","Strings","Sorting","Hashing"],why:"Most frequent pattern after plain arrays. Pair-sum in a rotated array was reported, so mix in binary search.",
+ w:[["Squares of a Sorted Array (LC 977)","E"],["Valid Palindrome (LC 125)","E"],["Move Zeroes (LC 283)","E"],["Remove Duplicates from Sorted Array (LC 26)","E"]],
+ c:[["Two Sum II (LC 167)","M"],["3Sum (LC 15)","M"],["Container With Most Water (LC 11)","M"],["Sort Colors (LC 75)","M"],["Search in Rotated Sorted Array (LC 33)","M"]],
+ s:[["4Sum (LC 18)","M"],["Trapping Rain Water (LC 42)","H"]]},
+{n:"Sliding window",pairs:["Arrays","Strings","Hashing","Two pointers"],why:"Two of the reported L2 questions were sliding window with an O(n) requirement. Treat this as the top SP topic.",
+ w:[["Maximum Average Subarray I (LC 643)","E"],["Longest Substring Without Repeating Characters (LC 3)","M"],["Minimum Size Subarray Sum (LC 209)","M"]],
+ c:[["Subarray Product Less Than K (LC 713)","M"],["Permutation in String (LC 567)","M"],["Find All Anagrams in a String (LC 438)","M"],["Longest Repeating Character Replacement (LC 424)","M"],["Max Consecutive Ones III (LC 1004)","M"],["Fruit Into Baskets (LC 904)","M"]],
+ s:[["Minimum Window Substring (LC 76)","H"],["Sliding Window Maximum (LC 239)","H"],["Count Number of Nice Subarrays (LC 1248)","M"]]},
+{n:"Greedy",pairs:["Sorting","Arrays","Intervals","Strings"],why:"Gas Station was reported. Most greedy problems become easy once you sort or scan once with a running value.",
+ w:[["Assign Cookies (LC 455)","E"],["Best Time to Buy and Sell Stock II (LC 122)","M"],["Split a String in Balanced Strings (LC 1221)","E"],["Minimum Cost to Move Chips (LC 1217)","E"]],
+ c:[["Gas Station (LC 134)","M"],["Jump Game (LC 55)","M"],["Jump Game II (LC 45)","M"],["Partition Labels (LC 763)","M"],["Non-overlapping Intervals (LC 435)","M"]],
+ s:[["Minimum Number of Arrows to Burst Balloons (LC 452)","M"],["Task Scheduler (LC 621)","M"]]},
+{n:"Binary search",pairs:["Sorting","Arrays","Math"],why:"Reported as the single DSA question in some SP interviews, and it combines with rotated arrays.",
+ w:[["Binary Search (LC 704)","E"],["Search Insert Position (LC 35)","E"],["Find First and Last Position (LC 34)","M"]],
+ c:[["Find Minimum in Rotated Sorted Array (LC 153)","M"],["Search in Rotated Sorted Array (LC 33)","M"],["Koko Eating Bananas (LC 875)","M"],["Capacity to Ship Packages (LC 1011)","M"]],
+ s:[["Median of Two Sorted Arrays (LC 4)","H"]]},
+{n:"Arrays and hashing",pairs:["Prefix sums","Sorting","Math","Strings"],why:"Array shows up in about half of the collected questions. Prefix sum plus hash map unlocks many subarray problems.",
+ w:[["Two Sum (LC 1)","E"],["Contains Duplicate (LC 217)","E"],["Majority Element (LC 169)","E"],["Valid Anagram (LC 242)","E"]],
+ c:[["Group Anagrams (LC 49)","M"],["Subarray Sum Equals K (LC 560)","M"],["Product of Array Except Self (LC 238)","M"],["Top K Frequent Elements (LC 347)","M"],["Longest Consecutive Sequence (LC 128)","M"],["Maximum Subarray, Kadane (LC 53)","M"]],
+ s:[]},
+{n:"Strings",pairs:["Two pointers","Hashing","DP"],why:"Palindrome questions appear for both roles, from basic checks to minimum insertions.",
+ w:[["Longest Common Prefix (LC 14)","E"],["Reverse Words in a String (LC 151)","M"]],
+ c:[["Longest Palindromic Substring (LC 5)","M"],["Palindromic Substrings (LC 647)","M"],["Shortest Palindrome (LC 214), related to Minimum Characters For Palindrome","H"]],
+ s:[]},
+{n:"Stack",pairs:["Arrays","Monotonic order"],why:"Next greater element is a repeated question; the monotonic stack handles a whole family.",
+ w:[["Valid Parentheses (LC 20)","E"],["Next Greater Element I (LC 496)","E"],["Min Stack (LC 155)","M"]],
+ c:[["Daily Temperatures (LC 739)","M"]],
+ s:[["Largest Rectangle in Histogram (LC 84)","H"]]},
+{n:"Linked list",pairs:["Two pointers","Recursion"],why:"Reported at SP interviews in Bombay and on the paper-based Hyderabad round. Fast and slow pointers cover most of it.",
+ w:[["Reverse Linked List (LC 206)","E"],["Middle of the Linked List (LC 876)","E"],["Merge Two Sorted Lists (LC 21)","E"],["Linked List Cycle (LC 141)","E"]],
+ c:[["Remove Nth Node From End (LC 19)","M"],["Palindrome Linked List (LC 234)","E"],["Linked List Cycle II (LC 142)","M"],["Reorder List (LC 143)","M"],["Add Two Numbers (LC 2)","M"]],
+ s:[["Reverse Nodes in k-Group (LC 25)","H"]]},
+{n:"Trees",pairs:["Recursion","BFS","DFS"],why:"Named in the Hyderabad paper round and the SP offline round.",
+ w:[["Maximum Depth of Binary Tree (LC 104)","E"],["Path Sum (LC 112)","E"],["Diameter of Binary Tree (LC 543)","E"]],
+ c:[["Level Order Traversal (LC 102)","M"],["Validate Binary Search Tree (LC 98)","M"],["Lowest Common Ancestor (LC 236)","M"]],
+ s:[["Binary Tree Maximum Path Sum (LC 124)","H"],["Serialize and Deserialize Binary Tree (LC 297)","H"]]},
+{n:"Graphs: BFS, DFS, shortest path",pairs:["Matrix","Queues","Heaps"],why:"Appears in DSE and SP reports, from plain traversal to constrained shortest path with Dijkstra.",
+ w:[["Flood Fill (LC 733)","E"],["Number of Islands (LC 200)","M"],["Rotting Oranges (LC 994)","M"]],
+ c:[["Clone Graph (LC 133)","M"],["Course Schedule (LC 207)","M"],["Shortest Path in Binary Matrix (LC 1091)","M"],["Network Delay Time (LC 743)","M"],["Word Ladder (LC 127)","H"]],
+ s:[["Cheapest Flights Within K Stops (LC 787)","M"],["Path With Minimum Effort (LC 1631)","M"]]},
+{n:"Dynamic programming",pairs:["Strings","Arrays","Matrix","Recursion"],why:"LCS, knapsack and 2-D DP each appeared in more than one report. Start 1-D, then move to grids and strings.",
+ w:[["Climbing Stairs (LC 70)","E"],["House Robber (LC 198)","M"],["Best Time to Buy and Sell Stock (LC 121)","E"]],
+ c:[["Coin Change (LC 322)","M"],["Longest Increasing Subsequence (LC 300)","M"],["Longest Common Subsequence (LC 1143)","M"],["Partition Equal Subset Sum, a 0/1 knapsack (LC 416)","M"],["Unique Paths (LC 62)","M"],["Minimum Path Sum (LC 64)","M"]],
+ s:[["Edit Distance (LC 72)","M"],["Maximal Square (LC 221)","M"]]},
+{n:"SP only: hard tier",pairs:["DP","Segment trees","Advanced graphs"],why:"The hard and 'complex' Round 1 questions mention segment trees, 2-D DP and advanced graphs. Only chase these after the rest is solid.",
+ w:[],
+ c:[["Range Sum Query, Mutable: segment tree or BIT (LC 307)","M"]],
+ s:[["Count of Smaller Numbers After Self (LC 315)","H"]]}
+];
+const store={get(){try{return JSON.parse(localStorage.getItem("infy-prep")||"{}")}catch(e){return{}}},
+ set(o){try{localStorage.setItem("infy-prep",JSON.stringify(o))}catch(e){}}};
+let state=store.get();
+function tier(label,list,ti){
+  if(!list.length)return"";
+  return `<div class="tier">${label}</div><ul class="p">`+list.map(([t,d],i)=>{
+    const id=`${ti}-${label[0]}-${i}`;
+    return `<li><label for="${id}"><input type="checkbox" id="${id}" ${state[id]?"checked":""}><span>${t}</span><b class="d ${d}">${d==="E"?"Easy":d==="M"?"Medium":"Hard"}</b></label></li>`}).join("")+`</ul>`;
+}
+document.getElementById("topics").innerHTML=T.map((t,i)=>`<article class="topic">
+ <header><h3>${t.n}</h3><div class="pairs">Pairs with: ${t.pairs.map(p=>`<span class="chip">${p}</span>`).join("")}</div><p class="why">${t.why}</p></header>
+ ${tier("Warm-up",t.w,i)}${tier("Core",t.c,i)}${tier("Stretch",t.s,i)}</article>`).join("");
+
+const CS=[
+["DBMS and SQL",["ACID properties with a bank-transfer example","Normalisation (1NF to BCNF)","SELECT, JOIN, GROUP BY, UPDATE queries","Write one query on your own project's tables"]],
+["Operating systems",["Deadlock: conditions and avoidance","Semaphores vs mutex","CPU scheduling: preemptive vs non-preemptive, which is faster","Process vs thread, cache memory"]],
+["OOP and language",["Four pillars with real examples","Overloading vs overriding, virtual functions","HashMap vs TreeMap vs ConcurrentHashMap","== vs .equals(), final keyword, JVM basics"]],
+["Algorithms talk",["Data structures used by BFS and DFS","A* algorithm basics","Complexity of every solution you wrote","Why your approach beats the brute force"]],
+["Resume-driven",["Walk through each project: design, challenges, impact","FastAPI or REST example if listed on your resume","ML basics (logistic regression, CNN, RNN) if listed","AI topics (RAG, MCP) if listed"]],
+["HR and behavioural",["Handling a team conflict near a deadline","Why Infosys, strengths, career goals","Questions you will ask them","Self-introduction in under 90 seconds"]]
+];
+document.getElementById("cs").innerHTML=CS.map(([h,l])=>`<div class="stage"><b>${h}</b><ul style="margin:4px 0 0;padding-left:18px;font-size:14px">${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+
+const PLAN=[
+["Days 1–2","Arrays and hashing, then two pointers. Finish all warm-up and core."],
+["Days 3–4","Sliding window. Solve every problem twice: once with brute force, once in O(n)."],
+["Day 5","Greedy and binary search core problems."],
+["Day 6","Strings and stack, including palindromes and next greater element."],
+["Day 7","Mock: 2 mediums in 60 minutes, then write one solution on paper and explain it aloud."],
+["Days 8–9","Linked lists and trees."],
+["Days 10–11","Graphs, then DP (1-D, then LCS and knapsack)."],
+["Day 12","DBMS, SQL and OS fundamentals from the checklist above."],
+["Day 13","OOP, project walkthroughs and HR answers, spoken aloud."],
+["Day 14","Redo the stretch problems you missed. Second mock with complexity analysis on every answer."]
+];
+document.getElementById("plan").innerHTML=PLAN.map(([d,t])=>`<div class="day"><b>${d}</b><span>${t}</span></div>`).join("");
+
+function refresh(){
+  const boxes=[...document.querySelectorAll("#topics input")];
+  const done=boxes.filter(b=>b.checked).length;
+  document.getElementById("count").textContent=`${done} / ${boxes.length} solved`;
+  document.getElementById("barfill").style.width=(boxes.length?done/boxes.length*100:0)+"%";
+}
+document.getElementById("topics").addEventListener("change",e=>{
+  if(e.target.matches("input")){state[e.target.id]=e.target.checked;store.set(state);refresh()}});
+refresh();
+</script>
+
+</body></html>
